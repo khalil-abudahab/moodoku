@@ -196,10 +196,12 @@ test('PWA manifest, PNG icons (IHDR dimensions), and service worker precache ass
   assert.ok(match, 'public/sw.js defines PRECACHE_URLS');
   const entries = [...match[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
   assert.ok(entries.length >= 6, 'public/sw.js precaches core shell & icons');
+  assert.ok(entries.includes('/sounds/cat-meow.m4a'), 'public/sw.js precaches cat meow audio');
 
   for (const rel of entries) {
     const target = rel === '/' ? path.join('app', 'page.js') : path.join('public', rel.replace(/^\//, ''));
     const stat = await fs.stat(path.join(rootDir, target));
     assert.ok(stat.isFile(), `Precache target exists: ${rel} -> ${target}`);
+    assert.ok(stat.size > 0, `Precache target is non-empty: ${rel}`);
   }
 });

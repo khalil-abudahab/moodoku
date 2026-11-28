@@ -1,4 +1,4 @@
-const CACHE_NAME = 'metoduko-next-pwa-v1';
+const CACHE_NAME = 'metoduko-next-pwa-v2';
 
 const PRECACHE_URLS = [
   '/',
@@ -8,6 +8,7 @@ const PRECACHE_URLS = [
   '/icons/icon-512.png',
   '/icons/icon-maskable-512.png',
   '/icons/apple-touch-icon.png',
+  '/sounds/cat-meow.m4a',
 ];
 
 async function warmNextAssets(cache) {

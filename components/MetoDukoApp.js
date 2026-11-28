@@ -28,7 +28,7 @@ const CONFLICT_MESSAGES = {
   row: 'Only 1 cat allowed per row!',
   col: 'Only 1 cat allowed per column!',
   region: 'Only 1 cat allowed per color region!',
-  solution: 'A cat there would break the puzzle — check other constraints!',
+  solution: 'A cat there would break the puzzle!',
 };
 
 export default function MetoDukoApp() {
