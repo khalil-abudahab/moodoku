@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MetoDuko App Icon">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6B5BF0"/>
+      <stop offset="100%" stop-color="#4B3BC4"/>
+    </linearGradient>
+    <clipPath id="cardClip">
+      <rect x="86" y="76" width="340" height="316" rx="34"/>
+    </clipPath>
+    <clipPath id="catHeadClip">
+      <path d="M126 376 C126 278 182 246 256 246 C330 246 386 278 386 376 C386 452 332 486 256 486 C180 486 126 452 126 376 Z"/>
+    </clipPath>
+  </defs>
+
+  <!-- Royal purple rounded frame -->
+  <rect x="0" y="0" width="512" height="512" rx="112" fill="url(#bgGrad)"/>
+  <rect x="14" y="14" width="484" height="484" rx="100" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="4"/>
+
+  <!-- 4-point glowing golden sparkles -->
+  <path d="M60 54 L67 74 L87 81 L67 88 L60 108 L53 88 L33 81 L53 74 Z" fill="#FFE066"/>
+  <path d="M448 66 L453 80 L467 85 L453 90 L448 104 L443 90 L429 85 L443 80 Z" fill="#FFE066"/>
+  <path d="M62 288 L66 299 L77 303 L66 307 L62 318 L58 307 L47 303 L58 299 Z" fill="#FFE066" opacity="0.9"/>
+  <path d="M454 274 L459 286 L471 291 L459 296 L454 308 L449 296 L437 291 L449 286 Z" fill="#FFE066" opacity="0.9"/>
+
+  <!-- White board card -->
+  <rect x="86" y="76" width="340" height="316" rx="34" fill="#FFFFFF" stroke="#3B2C9C" stroke-width="6"/>
+
+  <!-- 3x3 pastel puzzle grid -->
+  <g clip-path="url(#cardClip)">
+    <!-- Row 1 -->
+    <rect x="98" y="88" width="98" height="90" rx="14" fill="#FDE0E0"/>
+    <rect x="207" y="88" width="98" height="90" rx="14" fill="#FBF0C4"/>
+    <rect x="316" y="88" width="98" height="90" rx="14" fill="#E0F2DE"/>
+    <!-- Row 2 -->
+    <rect x="98" y="189" width="98" height="90" rx="14" fill="#DCEEF8"/>
+    <rect x="207" y="189" width="98" height="90" rx="14" fill="#FDE0E0"/>
+    <rect x="316" y="189" width="98" height="90" rx="14" fill="#FBF0C4"/>
+    <!-- Row 3 -->
+    <rect x="98" y="290" width="98" height="90" rx="14" fill="#E0F2DE"/>
+    <rect x="207" y="290" width="98" height="90" rx="14" fill="#DCEEF8"/>
+    <rect x="316" y="290" width="98" height="90" rx="14" fill="#FDE0E0"/>
+
+    <!-- Top-center golden crown + pink paw -->
+    <path d="M234 121 L231 103 L245 113 L256 98 L267 113 L281 103 L278 121 Z" fill="#FFC61A" stroke="#5D3A1A" stroke-width="3" stroke-linejoin="round"/>
+    <ellipse cx="256" cy="152" rx="14" ry="10" fill="#F47E8E"/>
+    <circle cx="239" cy="136" r="5.5" fill="#F47E8E"/>
+    <circle cx="250" cy="130" r="5.5" fill="#F47E8E"/>
+    <circle cx="262" cy="130" r="5.5" fill="#F47E8E"/>
+    <circle cx="273" cy="136" r="5.5" fill="#F47E8E"/>
+
+    <!-- Flat cat-head silhouettes in side cells -->
+    <g fill="#EFA5A5" opacity="0.65">
+      <path d="M126 154 L123 125 L139 138 L155 138 L171 125 L168 154 C168 167 157 174 147 174 C137 174 126 167 126 154 Z"/>
+    </g>
+    <g fill="#73BFE6" opacity="0.55">
+      <path d="M126 254 L123 225 L139 238 L155 238 L171 225 L168 254 C168 267 157 274 147 274 C137 274 126 267 126 254 Z"/>
+    </g>
+    <g fill="#6AC78B" opacity="0.6">
+      <path d="M344 154 L341 125 L357 138 L373 138 L389 125 L386 154 C386 167 375 174 365 174 C355 174 344 167 344 154 Z"/>
+    </g>
+  </g>
+
+  <!-- Signature Peeking Calico Cat -->
+  <!-- Left Orange Ear -->
+  <path d="M138 318 L120 206 C118 190 136 184 148 196 L218 254 Z" fill="#F4933E" stroke="#5D3A1A" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M148 296 L138 224 L194 260 Z" fill="#F8B4BE"/>
+  <!-- Right Dark Brown-Grey Ear -->
+  <path d="M374 318 L392 206 C394 190 376 184 364 196 L294 254 Z" fill="#4E3A35" stroke="#5D3A1A" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M364 296 L374 224 L318 260 Z" fill="#F8B4BE"/>
+
+  <!-- White Face -->
+  <path d="M126 376 C126 278 182 246 256 246 C330 246 386 278 386 376 C386 452 332 486 256 486 C180 486 126 452 126 376 Z" fill="#FFFDF9"/>
+  <g clip-path="url(#catHeadClip)">
+    <path d="M110 232 C196 232 240 272 230 338 C218 378 158 384 114 358 Z" fill="#F4933E"/>
+    <path d="M402 232 C316 232 274 274 284 342 C296 380 358 382 400 356 Z" fill="#4E3A35"/>
+  </g>
+  <path d="M126 376 C126 278 182 246 256 246 C330 246 386 278 386 376 C386 452 332 486 256 486 C180 486 126 452 126 376 Z" fill="none" stroke="#5D3A1A" stroke-width="8"/>
+
+  <!-- Blushes -->
+  <ellipse cx="164" cy="404" rx="22" ry="12" fill="#F8B4BE" opacity="0.78"/>
+  <ellipse cx="348" cy="404" rx="22" ry="12" fill="#F8B4BE" opacity="0.78"/>
+
+  <!-- Glossy Eyes -->
+  <ellipse cx="198" cy="368" rx="24" ry="28" fill="#3B210B"/>
+  <ellipse cx="198" cy="372" rx="17" ry="19" fill="#6E3D13"/>
+  <circle cx="190" cy="357" r="9" fill="#FFFFFF"/>
+  <circle cx="207" cy="377" r="4" fill="#FFFFFF" opacity="0.9"/>
+
+  <ellipse cx="314" cy="368" rx="24" ry="28" fill="#3B210B"/>
+  <ellipse cx="314" cy="372" rx="17" ry="19" fill="#6E3D13"/>
+  <circle cx="306" cy="357" r="9" fill="#FFFFFF"/>
+  <circle cx="323" cy="377" r="4" fill="#FFFFFF" opacity="0.9"/>
+
+  <!-- Pink Nose & Smile -->
+  <path d="M242 394 Q256 385 270 394 Q263 410 256 410 Q249 410 242 394 Z" fill="#F47E8E"/>
+  <path d="M232 418 Q244 434 256 414 Q268 434 280 418" fill="none" stroke="#5D3A1A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M245 422 Q256 440 267 422 Z" fill="#F47E8E"/>
+
+  <!-- Two White Paws Peeking Bottom Edge -->
+  <ellipse cx="182" cy="476" rx="44" ry="28" fill="#FFFFFF" stroke="#5D3A1A" stroke-width="8"/>
+  <line x1="170" y1="468" x2="170" y2="492" stroke="#D8C3B4" stroke-width="6" stroke-linecap="round"/>
+  <line x1="194" y1="468" x2="194" y2="492" stroke="#D8C3B4" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="330" cy="476" rx="44" ry="28" fill="#FFFFFF" stroke="#5D3A1A" stroke-width="8"/>
+  <line x1="318" y1="468" x2="318" y2="492" stroke="#D8C3B4" stroke-width="6" stroke-linecap="round"/>
+  <line x1="342" y1="468" x2="342" y2="492" stroke="#D8C3B4" stroke-width="6" stroke-linecap="round"/>
+</svg>
