@@ -35,7 +35,10 @@ html,
 body {
   margin: 0;
   padding: 0;
-  min-height: 100%;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
   font-family: var(--font-rounded);
   color: var(--brown);
   background: #f5dec0;
@@ -52,8 +55,12 @@ select {
 }
 
 .app-shell {
+  position: fixed;
+  inset: 0;
   width: 100%;
-  min-height: 100dvh;
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
   display: flex;
   justify-content: center;
   align-items: stretch;
@@ -63,7 +70,9 @@ select {
 .view {
   width: 100%;
   max-width: 480px;
-  min-height: 100dvh;
+  height: 100%;
+  max-height: 100dvh;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   position: relative;
@@ -84,6 +93,7 @@ select {
 }
 
 .home-topbar {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -158,17 +168,20 @@ select {
 }
 
 .home-main {
-  flex: 1;
+  flex: 1 1 0;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: space-evenly;
-  gap: 18px;
-  padding: 8px 0;
+  gap: clamp(10px, 2dvh, 18px);
+  padding: 6px 0;
 }
 
 .home-logo-wrap {
-  width: min(300px, 84%);
+  width: min(290px, 82%, 38dvh);
+  flex-shrink: 1;
+  min-height: 0;
   filter: drop-shadow(0 6px 0 rgba(93, 58, 26, 0.14));
 }
 
@@ -180,6 +193,7 @@ select {
 
 /* Streak Card */
 .streak-card {
+  flex-shrink: 0;
   width: 100%;
   background: rgba(255, 252, 245, 0.88);
   border: 2.5px solid #e4c7a4;
@@ -268,10 +282,11 @@ select {
 
 /* Home Buttons */
 .home-actions {
+  flex-shrink: 0;
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .btn-play {
@@ -395,6 +410,7 @@ select {
 }
 
 .game-topbar {
+  flex-shrink: 0;
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -502,6 +518,7 @@ select {
 
 /* Progress Bar */
 .progress-wrap {
+  flex-shrink: 0;
   padding: 2px 16px;
 }
 
@@ -559,6 +576,7 @@ select {
 
 /* Toast Area */
 .game-toast {
+  flex-shrink: 0;
   min-height: 24px;
   display: flex;
   align-items: center;
@@ -595,15 +613,20 @@ select {
 
 /* Board Card & Responsive Grid */
 .board-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
-  width: 100%;
+  container-type: size;
+  overflow: hidden;
 }
 
 .board-card {
   position: relative;
-  width: min(100%, 400px);
+  width: min(100cqw, 100cqh, 420px);
+  height: min(100cqw, 100cqh, 420px);
   aspect-ratio: 1 / 1;
   background: #ffffff;
   border: 2px solid var(--card-border);
@@ -879,6 +902,7 @@ body.colorblind-patterns .region-8::before {
 
 /* Action Bar */
 .action-bar {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -912,6 +936,7 @@ body.colorblind-patterns .region-8::before {
 
 /* Power-up Dock */
 .powerup-section {
+  flex-shrink: 0;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -1030,6 +1055,7 @@ body.colorblind-patterns .region-8::before {
   max-width: 390px;
   max-height: 88dvh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   background: #fffdf8;
   border: 3px solid #e4c7a4;
   border-radius: 24px;
@@ -1359,7 +1385,7 @@ body.colorblind-patterns .region-8::before {
 
 @media (max-width: 390px) {
   .view-game {
-    padding: 10px 10px 12px;
+    padding: calc(10px + env(safe-area-inset-top, 0px)) 10px calc(12px + env(safe-area-inset-bottom, 0px));
   }
   .hex-node {
     width: 33px;
@@ -1368,5 +1394,36 @@ body.colorblind-patterns .region-8::before {
   .pu-icon {
     width: 28px;
     height: 28px;
+  }
+}
+
+@media (max-height: 700px) {
+  .view-home {
+    padding: calc(12px + env(safe-area-inset-top, 0px)) 16px calc(16px + env(safe-area-inset-bottom, 0px));
+  }
+  .home-logo-wrap {
+    width: min(230px, 72%, 30dvh);
+  }
+  .streak-card {
+    padding: 10px 12px 12px;
+  }
+  .btn-play {
+    padding: 11px 16px;
+  }
+  .btn-secondary {
+    padding: 9px 10px;
+  }
+  .view-game {
+    gap: 5px;
+    padding: calc(8px + env(safe-area-inset-top, 0px)) 12px calc(10px + env(safe-area-inset-bottom, 0px));
+  }
+  .game-toast {
+    min-height: 20px;
+    font-size: 0.74rem;
+    padding: 2px 8px;
+  }
+  .pu-icon {
+    width: 26px;
+    height: 26px;
   }
 }
