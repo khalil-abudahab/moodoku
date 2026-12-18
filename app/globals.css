@@ -744,16 +744,6 @@ body.colorblind-patterns .region-8::before {
   background-size: 11px 11px;
 }
 
-/* Adjacency Exclusion Tint (Screenshot 4) */
-.cell.cell-adjacent-blocked::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: rgba(58, 36, 18, 0.22);
-  pointer-events: none;
-  z-index: 1;
-}
-
 /* Conflict / Mistake Flash (Screenshot 6 salmon-orange/coral) */
 .cell.cell-conflict {
   background-color: var(--coral-error) !important;

@@ -154,15 +154,6 @@ export default function Modals({
               />
             </label>
             <label className="setting-row">
-              <span>Show Adjacent Exclusion Tint</span>
-              <input
-                type="checkbox"
-                id="set-halo"
-                checked={save.settings.showAdjacencyHalo}
-                onChange={(e) => onToggleSetting('showAdjacencyHalo', e.target.checked)}
-              />
-            </label>
-            <label className="setting-row">
               <span>Colorblind Region Patterns</span>
               <input
                 type="checkbox"

@@ -52,7 +52,6 @@ export default function GameView({
 
   const n = engine.n;
   const regions = engine.puzzle.regions;
-  const adjBlocked = settings.showAdjacencyHalo ? engine.getAdjacentBlockedCells() : new Set();
 
   let title = 'FREE PLAY';
   if (engine.mode === 'campaign') title = `LEVEL ${engine.puzzle.levelNum || 1}`;
@@ -223,7 +222,6 @@ export default function GameView({
               if (c === n - 1 || regions[r][c + 1] !== reg) classes.push('edge-right');
               if (r === n - 1 || regions[r + 1][c] !== reg) classes.push('edge-bottom');
               if (c === 0 || regions[r][c - 1] !== reg) classes.push('edge-left');
-              if (val === CELL_CROSS && adjBlocked.has(key)) classes.push('cell-adjacent-blocked');
               if (conflictKeys.has(key)) classes.push('cell-conflict');
               if (safeGlowKey === key) classes.push('cell-safe-glow');
               if (focusedCell && focusedCell[0] === r && focusedCell[1] === c) classes.push('cell-focused');
