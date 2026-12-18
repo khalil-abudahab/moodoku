@@ -7,7 +7,7 @@
   "scripts": {
     "dev": "next dev -p 4173",
     "build": "next build",
-    "start": "next start -p 4173",
+    "start": "node scripts/serve-static.mjs",
     "test": "node --test tests/game.test.mjs"
   },
   "dependencies": {

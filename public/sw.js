@@ -1,23 +1,23 @@
-const CACHE_NAME = 'metoduko-next-pwa-v2';
+const CACHE_NAME = 'metoduko-next-pwa-v3';
 
 const PRECACHE_URLS = [
-  '/',
-  '/manifest.webmanifest',
-  '/icons/icon.svg',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
-  '/icons/icon-maskable-512.png',
-  '/icons/apple-touch-icon.png',
-  '/sounds/cat-meow.m4a',
+  './',
+  './manifest.webmanifest',
+  './icons/icon.svg',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-512.png',
+  './icons/apple-touch-icon.png',
+  './sounds/cat-meow.m4a',
 ];
 
 async function warmNextAssets(cache) {
   try {
-    const res = await fetch('/', { cache: 'no-cache' });
+    const res = await fetch('./', { cache: 'no-cache' });
     if (!res.ok) return;
-    await cache.put('/', res.clone());
+    await cache.put('./', res.clone());
     const html = await res.text();
-    const assetMatches = [...html.matchAll(/(?:src|href)="(\/_next\/static\/[^"]+)"/g)].map((m) => m[1]);
+    const assetMatches = [...html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]+)"/g)].map((m) => m[1]);
     const uniqueAssets = [...new Set(assetMatches)];
     await Promise.allSettled(
       uniqueAssets.map(async (assetUrl) => {
@@ -65,18 +65,18 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
 
-  // Navigation requests: network-first with cached '/' fallback
+  // Navigation requests: network-first with cached './' fallback
   if (request.mode === 'navigate') {
     event.respondWith(
       caches.open(CACHE_NAME).then(async (cache) => {
         try {
           const fresh = await fetch(request);
           if (fresh && fresh.ok) {
-            cache.put('/', fresh.clone());
+            cache.put('./', fresh.clone());
           }
           return fresh;
         } catch {
-          const cached = (await cache.match(request)) || (await cache.match('/'));
+          const cached = (await cache.match(request)) || (await cache.match('./'));
           return cached || new Response('Offline', { status: 503, statusText: 'Offline' });
         }
       })
@@ -84,7 +84,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin static assets (/_next/static/*, /icons/*, /manifest.webmanifest): stale-while-revalidate
+  // Same-origin static assets (*/_next/static/*, icons, sounds, manifest): stale-while-revalidate
   event.respondWith(
     caches.open(CACHE_NAME).then(async (cache) => {
       const cached = await cache.match(request);
